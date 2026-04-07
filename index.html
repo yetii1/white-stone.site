@@ -182,6 +182,26 @@
       backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
       overflow: hidden; padding: 18px;
       display: flex; flex-direction: column; gap: 16px;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .mortgage-card--link {
+      cursor: pointer;
+    }
+    .mortgage-card--link:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255,255,255,0.65);
+      background: rgba(255,255,255,0.28);
+    }
+    .mortgage-card--link:focus-within {
+      outline: 2px solid rgba(255,255,255,0.45);
+      outline-offset: 2px;
+    }
+    .mortgage-card--link:focus-visible {
+      transform: translateY(-2px);
+      border-color: rgba(255,255,255,0.65);
+      background: rgba(255,255,255,0.28);
+      outline: 2px solid rgba(255,255,255,0.45);
+      outline-offset: 2px;
     }
     .mortgage-card::after {
       content: ""; position: absolute; inset: 0;
@@ -208,8 +228,21 @@
       color: white; padding: 110px 0 120px;
     }
     .contacts__wrap {
-      display: grid; grid-template-columns: 1fr 1fr;
-      gap: 28px; align-items: stretch;
+      display: flex; flex-direction: column; gap: 48px;
+    }
+    .contacts__header {
+      text-align: center;
+    }
+    .contacts__header h2 {
+      font-size: clamp(42px, 6vw, 72px); margin-bottom: 16px;
+      font-weight: 800; letter-spacing: 0.05em;
+    }
+    .contacts__header p {
+      color: rgba(255,255,255,0.72); font-size: 16px; line-height: 1.6;
+    }
+    .contacts__grid-4 {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
     }
     .contacts__left, .contacts__right {
       border-radius: 32px;
@@ -219,13 +252,20 @@
       padding: 34px;
       box-shadow: 0 18px 50px rgba(0,0,0,0.22);
     }
+    .contacts__right {
+      width: 100%;
+    }
+    .contacts__left {
+      display: flex; flex-direction: column;
+    }
     .contacts__left h3, .contacts__right h3 {
       font-size: clamp(28px, 3vw, 42px); margin-bottom: 14px;
     }
     .contacts__left p, .contacts__right p {
       color: rgba(255,255,255,0.72); line-height: 1.7; font-size: 16px;
     }
-    .contact-buttons { margin-top: 26px; display: grid; gap: 14px; }
+    .contact-buttons { margin-top: 26px; display: grid; gap: 14px; flex: 1; }
+    .contact-buttons--grid { display: grid; gap: 14px; }
     .contact-btn {
       display: flex; align-items: center; justify-content: space-between;
       gap: 16px; width: 100%; padding: 18px 22px;
@@ -240,6 +280,22 @@
       border-color: rgba(255,255,255,0.28);
       background: linear-gradient(135deg, rgba(255,255,255,0.18), rgba(255,255,255,0.08));
     }
+    .contact-btn:focus-visible {
+      transform: translateY(-2px);
+      border-color: rgba(255,255,255,0.28);
+      background: linear-gradient(135deg, rgba(255,255,255,0.18), rgba(255,255,255,0.08));
+      outline: 2px solid rgba(255,255,255,0.32);
+      outline-offset: 2px;
+    }
+    .contact-btn--compact {
+      flex-direction: column; align-items: center; justify-content: center;
+      padding: 20px 16px; border-radius: 18px;
+      aspect-ratio: 1;
+      text-align: center;
+    }
+    .contact-btn--compact small {
+      margin-bottom: 8px;
+    }
     .contact-btn small {
       display: block; color: rgba(255,255,255,0.56);
       font-weight: 500; font-size: 12px; margin-bottom: 3px;
@@ -253,6 +309,7 @@
     @media (max-width: 980px) {
       .services__grid, .contacts__wrap { grid-template-columns: 1fr; }
       .services__intro { position: relative; top: 0; }
+      .contacts__grid-4 { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 720px) {
       .hero { min-height: 88svh; }
@@ -263,9 +320,15 @@
       .services, .contacts, .mortgage { padding: 80px 0; }
       .services__intro, .contacts__left, .contacts__right { padding: 22px; border-radius: 24px; }
       .contact-btn { padding: 16px 18px; border-radius: 18px; }
+      .contact-btn--compact { padding: 16px 14px; }
+      .contacts__header p { font-size: 14px; }
       .mortgage-hero-card { padding: 40px 22px; border-radius: 24px; }
       .mortgage-grid { grid-template-columns: 1fr; }
       .mortgage-card { border-radius: 24px; }
+      .contacts__grid-4 { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    }
+    @media (max-width: 520px) {
+      .contacts__grid-4 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -323,46 +386,57 @@
         <h2 class="mortgage-hero-card__title">ВЗЯТЬ ДОМ В ИПОТЕКУ</h2>
       </article>
       <div class="mortgage-grid">
-        <article class="mortgage-card">
+        <a class="mortgage-card mortgage-card--link" href="https://domclick.ru/" target="_blank" rel="noopener noreferrer" aria-label="Перейти на сайт Домклик">
           <div class="mortgage-card__img-wrap">
             <img class="mortgage-card__img" src="домклик.png" alt="Домклик" />
           </div>
           <p class="mortgage-card__text">Домклик — онлайн сервис поиска, покупки, продажи, управления, аренды недвижимости и безопасного проведения сделок с жильём</p>
-        </article>
-        <article class="mortgage-card">
+        </a>
+        <a class="mortgage-card mortgage-card--link" href="https://наш.дом.рф/?utm_referrer=https%3a%2f%2fwww.google.com%2f" target="_blank" rel="noopener noreferrer" aria-label="Перейти на сайт Банка ДОМ.РФ">
           <div class="mortgage-card__img-wrap">
             <img class="mortgage-card__img" src="Логотип_АО__АИЖК_.jpg" alt="Банк ДОМ.РФ" />
           </div>
           <p class="mortgage-card__text">Банк ДОМ.РФ — это универсальный Банк с широкой филиальной сетью. Кредиты, вклады, ипотека, банковские карты. Услуги для всех категорий клиентов.</p>
-        </article>
+        </a>
       </div>
     </div>
   </section>
 
   <section class="contacts" id="contacts">
     <div class="container contacts__wrap">
-      <div class="contacts__left">
-        <div class="eyebrow">Контакты</div>
-        <h3>Связаться с WHITE STONE</h3>
+      <div class="contacts__header">
+        <div class="eyebrow">Связаться</div>
+        <h2>Свяжитесь с WHITE STONE</h2>
         <p>Звоните в любое время, график работы 8:00 - 22:00 по МСК.</p>
-        <div class="contact-buttons">
-          <button class="contact-btn" id="copyPhoneBtn" type="button">
-            <span>
-              <small>Телефон</small>
-              8 977 672 38 18
-            </span>
-            <span id="phoneStatus">Нажать, чтобы копировать</span>
-          </button>
-          <a class="contact-btn" href="mailto:white.ston3@mail.ru?subject=Заявка%20WHITE%20STONE">
-            <span>
-              <small>Почта</small>
-              white.ston3@mail.ru
-            </span>
-            <span>Открыть почту</span>
-          </a>
-        </div>
+      </div>
+
+      <div class="contacts__grid-4">
+        <button class="contact-btn contact-btn--compact" id="copyPhoneBtn" type="button" aria-label="Скопировать номер телефона WHITE STONE">
+          <small>Телефон</small>
+          <span>8 977 672 38 18</span>
+          <span id="phoneStatus" aria-live="polite" style="font-size: 11px; margin-top: 4px; color: rgba(255,255,255,0.56);">Нажать, чтобы копировать</span>
+        </button>
+        <a class="contact-btn contact-btn--compact" href="mailto:white.ston3@mail.ru?subject=Заявка%20WHITE%20STONE" aria-label="Написать на почту WHITE STONE">
+          <small>Почта</small>
+          <span>white.ston3@mail.ru</span>
+          <span style="font-size: 11px; margin-top: 4px;">Открыть почту</span>
+        </a>
+        <button class="contact-btn contact-btn--compact" id="telegramBtn" type="button" aria-label="Открыть Telegram для связи с WHITE STONE">
+          <small>Telegram</small>
+          <span>Написать</span>
+          <span id="telegramStatus" aria-live="polite" style="font-size: 11px; margin-top: 4px; color: rgba(255,255,255,0.56);">Открыть чат</span>
+        </button>
+        <a class="contact-btn contact-btn--compact" id="maxBtn" href="https://max.ru/u/f9LHodD0cOJj6NlA4A2pNp1dHVdxuvj0hHSjAfQSz7Za3ZGqp67oiEajdZo" target="_blank" rel="noopener noreferrer" title="Написать в MAX" aria-label="Открыть профиль WHITE STONE в MAX">
+          <small>MAX</small>
+          <span>Написать</span>
+          <span style="font-size: 11px; margin-top: 4px;">Открыть профиль</span>
+        </a>
+      </div>
+
+      <div class="contacts__left" style="margin-top: 24px;">
         <div class="footer-note">Сайт временный и все работы обсуждаются по телефону</div>
       </div>
+
       <div class="contacts__right">
         <div class="eyebrow">О компании</div>
         <h3>КТО МЫ ?</h3>
@@ -374,10 +448,65 @@
   </section>
 
   <script>
+    // ===== КОНТАКТНЫЕ ДАННЫЕ И КОНФИГУРАЦИЯ =====
+    const TELEGRAM_USERNAME = ""; // Подставить реальный username когда будет готов
+    const TELEGRAM_URL = "";      // Или прямую ссылку на профиль/ЛС
+    const MAX_PROFILE_URL = "https://max.ru/u/f9LHodD0cOJj6NlA4A2pNp1dHVdxuvj0hHSjAfQSz7Za3ZGqp67oiEajdZo";
+
     const phoneBtn = document.getElementById('copyPhoneBtn');
     const phoneStatus = document.getElementById('phoneStatus');
     const phoneNumber = '8 977 672 38 18';
 
+    const telegramBtn = document.getElementById('telegramBtn');
+    const telegramStatus = document.getElementById('telegramStatus');
+    const maxBtn = document.getElementById('maxBtn');
+
+    function isMobileDevice() {
+      return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+    }
+
+    function openExternalLink(url, sameTab = false) {
+      if (sameTab) {
+        window.location.href = url;
+        return;
+      }
+
+      const externalWindow = window.open(url, '_blank', 'noopener,noreferrer');
+      if (externalWindow) {
+        externalWindow.opener = null;
+      }
+    }
+
+    function openTelegramByUsername(username) {
+      const tgDeepLink = `tg://resolve?domain=${username}`;
+      const fallbackUrl = `https://t.me/${username}`;
+      const sameTab = isMobileDevice();
+
+      let fallbackTimer;
+
+      const clearFallback = () => {
+        window.clearTimeout(fallbackTimer);
+        window.removeEventListener('blur', clearFallback);
+        document.removeEventListener('visibilitychange', handleVisibilityChange);
+      };
+
+      const handleVisibilityChange = () => {
+        if (document.hidden) {
+          clearFallback();
+        }
+      };
+
+      fallbackTimer = window.setTimeout(() => {
+        clearFallback();
+        openExternalLink(fallbackUrl, sameTab);
+      }, 650);
+
+      window.addEventListener('blur', clearFallback, { once: true });
+      document.addEventListener('visibilitychange', handleVisibilityChange);
+
+      window.location.href = tgDeepLink;
+    }
+    // ===== КОПИРОВАНИЕ НОМЕРА ТЕЛЕФОНА =====
     phoneBtn.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(phoneNumber);
@@ -388,6 +517,46 @@
         setTimeout(() => { phoneStatus.textContent = 'Нажать, чтобы копировать'; }, 2200);
       }
     });
+
+    // ===== MAX =====
+    maxBtn.addEventListener('click', (event) => {
+      if (!isMobileDevice()) {
+        return;
+      }
+
+      event.preventDefault();
+      window.location.href = MAX_PROFILE_URL;
+    });
+
+    // ===== TELEGRAM =====
+    telegramBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const configuredUrl = TELEGRAM_URL.trim();
+      const configuredUsername = TELEGRAM_USERNAME.trim();
+
+      if (configuredUrl) {
+        openExternalLink(configuredUrl, isMobileDevice());
+        return;
+      }
+
+      if (configuredUsername) {
+        openTelegramByUsername(configuredUsername);
+        return;
+      }
+
+      showTelegramMessage();
+    });
+    // ===== СООБЩЕНИЕ О НЕДОСТУПНОСТИ TELEGRAM =====
+    function showTelegramMessage() {
+      const originalText = telegramStatus.textContent;
+      telegramStatus.textContent = 'Ссылка на Telegram ещё не добавлена';
+      telegramStatus.style.color = 'rgba(255,255,255,0.72)';
+      
+      setTimeout(() => {
+        telegramStatus.textContent = originalText;
+        telegramStatus.style.color = 'rgba(255,255,255,0.56)';
+      }, 3000);
+    }
   </script>
 
 </body>
